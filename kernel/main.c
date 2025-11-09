@@ -64,17 +64,12 @@ static void call_constructors(void)
 /* called from crt0.S */
 void kmain(void) __NO_RETURN __EXTERNALLY_VISIBLE;
 
-void uart_dm_init(uint8_t id,
-		  uint32_t gsbi_base,
-		  uint32_t uart_dm_base);
 void kmain(void)
 {
 	thread_t *thr;
 
 	// get us into some sort of thread context
 	thread_init_early();
-
-	uart_dm_init(0, 0, BLSP1_UART1_BASE);
 
 	// early arch stuff
 	arch_early_init();

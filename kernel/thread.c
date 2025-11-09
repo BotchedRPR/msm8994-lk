@@ -270,7 +270,7 @@ void thread_exit(int retcode)
 static void idle_thread_routine(void)
 {
 	for(;;){}
-		//arch_idle();
+		arch_idle();
 }
 
 /**
