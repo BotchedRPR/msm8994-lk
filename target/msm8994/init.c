@@ -500,6 +500,8 @@ unsigned check_reboot_mode(void)
 	return restart_reason;
 }
 
+#define DLOAD 0xff
+
 int set_download_mode(enum reboot_reason mode)
 {
 	if (mode == NORMAL_DLOAD || mode == EMERGENCY_DLOAD) {

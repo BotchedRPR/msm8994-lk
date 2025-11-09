@@ -319,6 +319,11 @@ extern int emmc_recovery_init(void);
 extern int fastboot_trigger(void);
 #endif
 
+int target_get_vb_version(void)
+{
+	return VB_V2;
+}
+
 #if VERIFIED_BOOT
 static bool is_cmd_fastboot_allowed(const char *arg, int cmd)
 {
