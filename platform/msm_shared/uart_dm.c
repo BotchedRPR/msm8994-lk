@@ -383,6 +383,7 @@ void uart_dm_init(uint8_t id, uint32_t gsbi_base, uint32_t uart_dm_base)
 	static uint8_t port = 0;
 	char *data = "Android Bootloader - UART_DM Initialized!!!\n";
 
+#if 0
 	/* Configure the uart clock */
 	clock_config_uart_dm(id);
 	dsb();
@@ -407,6 +408,7 @@ void uart_dm_init(uint8_t id, uint32_t gsbi_base, uint32_t uart_dm_base)
 	 */
 	writel(UART_DM_CLK_RX_TX_BIT_RATE, MSM_BOOT_UART_DM_CSR(uart_dm_base));
 	dsb();
+#endif
 
 	/* Intialize UART_DM */
 	msm_boot_uart_dm_init(uart_dm_base);

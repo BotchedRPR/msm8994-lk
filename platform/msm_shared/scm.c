@@ -200,6 +200,7 @@ static inline void *scm_get_response_buffer(const struct scm_response *rsp)
 
 static uint32_t smc(uint32_t cmd_addr)
 {
+	return 0;
 	uint32_t context_id;
 	register uint32_t r0 __asm__("r0") = 1;
 	register uint32_t r1 __asm__("r1") = (uint32_t) & context_id;
@@ -1191,7 +1192,7 @@ static uint32_t scm_call_a32(uint32_t x0, uint32_t x1, uint32_t x2, uint32_t x3,
 	register uint32_t r4 __asm__("r4") = x4;
 	register uint32_t r5 __asm__("r5") = x5;
 	register uint32_t r6 __asm__("r6") = 0;
-
+#if 0
 	do {
 		__asm__ volatile(
 			__asmeq("%0", "r0")
@@ -1216,8 +1217,8 @@ static uint32_t scm_call_a32(uint32_t x0, uint32_t x1, uint32_t x2, uint32_t x3,
 		ret->x2 = r2;
 		ret->x3 = r3;
 	}
-
-	return r0;
+#endif
+	return 0;
 }
 
 uint32_t scm_call2(scmcall_arg *arg, scmcall_ret *ret)

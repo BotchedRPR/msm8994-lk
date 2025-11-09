@@ -455,6 +455,7 @@ void target_baseband_detect(struct board_data *board)
 	switch(platform) {
 	case MSM8994:
 	case MSM8992:
+	//case 0:
 		board->baseband = BASEBAND_MSM;
 		break;
 	case APQ8094:
